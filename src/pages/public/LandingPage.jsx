@@ -51,15 +51,13 @@ export default function LandingPage() {
         onOpenSignIn={() => setSignInModalOpen(true)}
       />
 
-      <LandingHero onOpenSignIn={() => setSignInModalOpen(true)} />
-
-      <LandingModules />
-
-      <LandingWorkflows />
-
-      <LandingSecurity />
-
-      <LandingPricing />
+      <main>
+        <LandingHero onOpenSignIn={() => setSignInModalOpen(true)} />
+        <LandingModules />
+        <LandingWorkflows />
+        <LandingSecurity />
+        <LandingPricing />
+      </main>
 
       <LandingFooter onOpenSignIn={() => setSignInModalOpen(true)} />
 

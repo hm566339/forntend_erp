@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, LayoutDashboard } from 'lucide-react';
-import MarkLogo from '../../../components/common/MarkLogo';
 import { scrollToSection } from './landingData';
+
+const referenceImage = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_tyt3a9tyt3a9tyt3.png-FAXFttBgrlHk6s686GNqPLxBaJ2fkO.webp';
 
 export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
   const [scrolled, setScrolled] = useState(false);
@@ -17,7 +18,7 @@ export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
   const navLinks = [
     { label: 'Platform', target: 'modules' },
     { label: 'Solutions', target: 'workflows' },
-    { label: 'Why Mark2', target: 'security' },
+    { label: 'Resources', target: 'security' },
     { label: 'Pricing', target: 'pricing' },
   ];
 
@@ -27,115 +28,48 @@ export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#08090D]/90 backdrop-blur-md px-3 sm:px-6 pt-3 pb-2">
-      <div
-        className={`max-w-7xl mx-auto rounded-2xl border transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#0B0D14]/92 backdrop-blur-xl border-white/15 shadow-[0_14px_45px_rgba(0,0,0,0.75)]'
-            : 'bg-[#0B0D14]/75 backdrop-blur-md border-white/10'
-        }`}
-      >
-        <div className="px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <MarkLogo variant="light" alt="Mark2 ERP" className="h-6 w-auto object-contain" />
-            <div className="flex flex-col leading-none">
-              <span className="font-extrabold text-sm tracking-tight text-white">MARK2</span>
-              <span className="text-[10px] font-semibold tracking-wider text-slate-400">ERP</span>
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50 bg-[#090a10]/95 px-3 pt-2.5 backdrop-blur-md sm:px-4">
+      <div className={`mx-auto max-w-[1600px] rounded-2xl border border-white/10 bg-[#11121b]/95 transition-shadow ${scrolled ? 'shadow-[0_14px_45px_rgba(0,0,0,0.6)]' : ''}`}>
+        <div className="flex h-16 items-center justify-between gap-4 px-4 sm:h-[74px] sm:px-8 lg:px-12">
+          <Link to="/" aria-label="Mark2 ERP home" className="block h-9 w-36 shrink-0 bg-no-repeat" style={{ backgroundImage: `url(${referenceImage})`, backgroundSize: '1056px 589px', backgroundPosition: '-62px -23px' }} />
 
-          {/* Center/Right Nav */}
-          <div className="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-300">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm font-medium text-white lg:flex xl:gap-7 xl:text-base">
             {navLinks.map((item) => (
-              <a
-                key={item.target}
-                href={`#${item.target}`}
-                onClick={(e) => handleLinkClick(e, item.target)}
-                className="hover:text-white transition-colors"
-              >
+              <a key={item.target} href={`#${item.target}`} onClick={(e) => handleLinkClick(e, item.target)} className="transition-colors hover:text-[#d3ae76]">
                 {item.label}
               </a>
             ))}
-
+            <a href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20customer%20stories" className="transition-colors hover:text-[#d3ae76]">Customers</a>
             {isAuthenticated ? (
-              <Link
-                to="/companies"
-                className="inline-flex items-center gap-1.5 text-white hover:text-[#F59E0B] transition-colors"
-              >
-                <LayoutDashboard size={13} className="text-[#D4AF37]" />
-                <span>Workspace</span>
-              </Link>
+              <Link to="/companies" className="inline-flex items-center gap-1.5 hover:text-[#d3ae76]"><LayoutDashboard size={16} />Workspace</Link>
             ) : (
-              <button
-                type="button"
-                onClick={onOpenSignIn}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Login
-              </button>
+              <button type="button" onClick={onOpenSignIn} className="hover:text-[#d3ae76]">Login</button>
             )}
-
-            <Link
-              to="/try-free?plan=TRIAL"
-              className="px-4 py-1.5 rounded-full border border-[#D4AF37]/70 bg-gradient-to-b from-[#D4AF37]/20 to-[#090A0F] text-[#F3D778] font-semibold shadow-[0_0_22px_rgba(212,175,55,0.28)] hover:shadow-[0_0_28px_rgba(212,175,55,0.5)] hover:border-[#F59E0B] transition-all"
-            >
+            <Link to="/try-free?plan=TRIAL" className="rounded-full border border-[#d3ae76] bg-gradient-to-b from-[#5b4b38] to-[#1c1a1d] px-5 py-2.5 font-semibold text-[#e5c691] shadow-[0_0_0_3px_#11121b,0_0_0_4px_#e5e3df,0_0_24px_rgba(211,174,118,0.22)] transition hover:brightness-125">
               Start 30-Day Free Trial
             </Link>
+            <a href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20demo%20request" className="text-[#d3ae76] underline underline-offset-4 hover:text-[#e5c691]">Request Demo</a>
+          </nav>
 
-            <a
-              href="#pricing"
-              onClick={(e) => handleLinkClick(e, 'pricing')}
-              className="text-[#D4AF37] hover:text-[#F59E0B] font-semibold underline underline-offset-4 transition-colors"
-            >
-              Request Demo
-            </a>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-xl text-slate-300 hover:bg-white/10"
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-xl p-2 text-white hover:bg-white/10 lg:hidden" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen} aria-controls="landing-mobile-menu">
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
-        {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-white/10 px-4 py-4 space-y-3">
+          <nav id="landing-mobile-menu" aria-label="Mobile navigation" className="flex flex-col gap-3 border-t border-white/10 px-5 py-4 lg:hidden">
             {navLinks.map((item) => (
-              <a
-                key={item.target}
-                href={`#${item.target}`}
-                onClick={(e) => handleLinkClick(e, item.target)}
-                className="block py-1.5 text-sm font-medium text-slate-300 hover:text-[#F59E0B]"
-              >
-                {item.label}
-              </a>
+              <a key={item.target} href={`#${item.target}`} onClick={(e) => handleLinkClick(e, item.target)} className="py-1 text-sm text-white hover:text-[#d3ae76]">{item.label}</a>
             ))}
-            <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenSignIn();
-                }}
-                className="w-full py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-white"
-              >
-                Login
-              </button>
-              <Link
-                to="/try-free?plan=TRIAL"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 rounded-full border border-[#D4AF37]/70 bg-[#D4AF37]/20 text-[#F3D778] text-xs font-bold text-center"
-              >
-                Start 30-Day Free Trial
-              </Link>
-            </div>
-          </div>
+            <a href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20customer%20stories" className="py-1 text-sm text-white">Customers</a>
+            {isAuthenticated ? (
+              <Link to="/companies" onClick={() => setMobileMenuOpen(false)} className="py-1 text-sm text-white">Workspace</Link>
+            ) : (
+              <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenSignIn(); }} className="py-1 text-left text-sm text-white">Login</button>
+            )}
+            <Link to="/try-free?plan=TRIAL" onClick={() => setMobileMenuOpen(false)} className="rounded-full border border-[#d3ae76] px-4 py-2.5 text-center text-sm font-semibold text-[#e5c691]">Start 30-Day Free Trial</Link>
+            <a href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20demo%20request" className="py-1 text-sm text-[#d3ae76] underline underline-offset-4">Request Demo</a>
+          </nav>
         )}
       </div>
     </header>

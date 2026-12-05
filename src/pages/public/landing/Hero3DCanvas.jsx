@@ -2,7 +2,7 @@ import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, RoundedBox, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { ShieldCheck, Boxes, Factory, TrendingUp, Cpu } from 'lucide-react';
+import HeroFallback from './HeroFallback';
 
 const NODES = [
   { id: 'sales', label: 'SALES', pos: [-0.95, 0.34, -0.58], color: '#D4AF37' },
@@ -24,11 +24,11 @@ const EDGES = [
 ];
 
 const FLOATING_KPIS = [
-  { title: 'Total Revenue', value: '+18%', pos: [-2.45, 0.55, -0.35], tone: 'gold' },
-  { title: 'Inventory Accuracy', value: '99.2%', pos: [-1.75, 0.92, -1.25], tone: 'indigo' },
-  { title: 'Production Efficiency', value: '+7.5%', pos: [2.35, 0.72, -0.55], tone: 'gold' },
-  { title: 'Order Fulfillment', value: '+11.4%', pos: [1.55, 0.18, 1.48], tone: 'gold' },
-  { title: 'Cash Flow', value: '+14%', pos: [2.35, 0.28, 0.75], tone: 'indigo' },
+  { title: 'Finance', value: 'GST Ready', pos: [-2.45, 0.55, -0.35], tone: 'gold' },
+  { title: 'Inventory', value: 'Stock Sync', pos: [-1.75, 0.92, -1.25], tone: 'indigo' },
+  { title: 'Production', value: 'BOM to WIP', pos: [2.35, 0.72, -0.55], tone: 'gold' },
+  { title: 'Platform', value: 'Cloud ERP', pos: [1.55, 0.18, 1.48], tone: 'gold' },
+  { title: 'Workspace', value: 'Multi-Tenant', pos: [2.35, 0.28, 0.75], tone: 'indigo' },
 ];
 
 function createArcCurve(startArr, endArr, arcHeight = 0.22) {
@@ -255,63 +255,48 @@ function ErpIsometricBoard() {
   );
 }
 
-function Mobile25DFallback() {
-  const pills = [
-    { label: 'Sales & CRM', icon: TrendingUp, color: 'text-[#D4AF37] border-[#D4AF37]/40 bg-[#D4AF37]/10' },
-    { label: 'Inventory Sync', icon: Boxes, color: 'text-indigo-300 border-indigo-500/40 bg-indigo-500/10' },
-    { label: 'Manufacturing', icon: Factory, color: 'text-amber-300 border-amber-500/40 bg-amber-500/10' },
-    { label: 'GST & Ledger', icon: ShieldCheck, color: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10' },
-  ];
-
-  return (
-    <div className="relative max-w-md mx-auto rounded-3xl border border-white/10 bg-gradient-to-br from-[#141722] via-[#0E1018] to-[#090A0F] p-5 shadow-2xl overflow-hidden">
-      <div className="relative flex items-center justify-between mb-4">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#D4AF37]">Mark2 Unified Mesh</span>
-        <Cpu size={16} className="text-indigo-400" />
-      </div>
-      <div className="relative grid grid-cols-2 gap-2.5">
-        {pills.map((p) => {
-          const Icon = p.icon;
-          return (
-            <div key={p.label} className={`p-3 rounded-2xl border backdrop-blur-md flex items-center gap-2 ${p.color}`}>
-              <Icon size={15} className="shrink-0" />
-              <span className="text-xs font-semibold text-white">{p.label}</span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+class SceneErrorBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <HeroFallback /> : this.props.children; }
 }
 
 export default function Hero3DCanvas() {
-  const [useLightweight, setUseLightweight] = useState(false);
+  const [useLightweight, setUseLightweight] = useState(true);
 
   useEffect(() => {
     const check = () => {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
       const smallScreen = window.innerWidth < 768;
-      setUseLightweight(Boolean(reduced || smallScreen));
+      if (reduced || smallScreen) { setUseLightweight(true); return; }
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        setUseLightweight(!gl);
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch {
+        setUseLightweight(true);
+      }
     };
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  if (useLightweight) {
-    return <Mobile25DFallback />;
-  }
+  if (useLightweight) return <HeroFallback />;
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto h-[380px] sm:h-[440px] lg:h-[470px]">
-      <Canvas camera={{ position: [0, 3.05, 6.75], fov: 36 }} dpr={[1, 1.75]}>
-        <ambientLight intensity={1.0} />
-        <directionalLight position={[5, 9, 5]} intensity={2.1} color="#FFFBEB" />
-        <directionalLight position={[-5, 5, -4]} intensity={1.1} color="#C7D2FE" />
-        <pointLight position={[-4, 3, -3]} intensity={2.2} color="#6366F1" />
-        <pointLight position={[4, 2, 3]} intensity={2.1} color="#D4AF37" />
-        <ErpIsometricBoard />
-      </Canvas>
-    </div>
+    <SceneErrorBoundary>
+      <div className="relative w-full max-w-6xl mx-auto h-[380px] sm:h-[440px] lg:h-[470px]" aria-label="Interactive 3D visualization of connected ERP modules">
+        <Canvas camera={{ position: [0, 3.05, 6.75], fov: 36 }} dpr={[1, 1.5]}>
+          <ambientLight intensity={1.0} />
+          <directionalLight position={[5, 9, 5]} intensity={2.1} color="#FFFBEB" />
+          <directionalLight position={[-5, 5, -4]} intensity={1.1} color="#C7D2FE" />
+          <pointLight position={[-4, 3, -3]} intensity={2.2} color="#6366F1" />
+          <pointLight position={[4, 2, 3]} intensity={2.1} color="#D4AF37" />
+          <ErpIsometricBoard />
+        </Canvas>
+      </div>
+    </SceneErrorBoundary>
   );
 }

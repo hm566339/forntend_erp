@@ -1,75 +1,32 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { scrollToSection } from './landingData';
 
-const Hero3DCanvas = lazy(() => import('./Hero3DCanvas'));
+const referenceImage = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_tyt3a9tyt3a9tyt3.png-FAXFttBgrlHk6s686GNqPLxBaJ2fkO.webp';
 
-export default function LandingHero({ onOpenSignIn }) {
+export default function LandingHero() {
   return (
-    <section className="relative overflow-hidden bg-[#08090D] pt-4 pb-16 sm:pt-6 sm:pb-24 border-b border-white/10">
-      {/* Subtle Radial Obsidian Spotlights */}
-      <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-indigo-600/15 blur-[140px]" />
-      <div className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[520px] h-[300px] rounded-full bg-[#D4AF37]/12 blur-[130px]" />
+    <section className="overflow-hidden bg-[#090a10] pb-16 sm:pb-20 text-center">
+      <div
+        className="mx-auto w-full max-w-[1600px] aspect-[3.3/1] bg-no-repeat"
+        style={{ backgroundImage: `url(${referenceImage})`, backgroundSize: '100% auto', backgroundPosition: 'center 25%' }}
+        role="img"
+        aria-label="Illustration of connected sales, inventory, manufacturing, and accounting modules"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Centered 3D Isometric Board + Floating KPI Cards */}
-        <Suspense
-          fallback={
-            <div className="w-full max-w-5xl mx-auto h-[370px] sm:h-[430px] lg:h-[460px] flex items-center justify-center text-xs font-mono text-slate-400">
-              Initializing 3D Mark2 ERP Workspace...
-            </div>
-          }
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <h1 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[43px]">
+          <span className="block">Intelligent ERP.</span>
+          <span className="block lg:whitespace-nowrap"><span className="text-[#d3ae76]">Connected business.</span>{' '}Effortless growth.</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#a8a8ae] sm:text-xl">
+          Unify, automate, and scale your business with Mark2&apos;s next-gen Enterprise Resource Planning platform.
+        </p>
+        <Link
+          to="/try-free?plan=TRIAL"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border border-[#e8ca91] bg-gradient-to-b from-[#f5d994] to-[#b4874e] px-8 py-3 text-base font-bold text-[#121116] shadow-[0_0_30px_rgba(211,174,118,0.22)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d994]"
         >
-          <Hero3DCanvas />
-        </Suspense>
-
-        {/* Centered Headline, Subtitle & Gold Pill CTA (Matching Reference Image) */}
-        <div className="max-w-5xl mx-auto -mt-3 sm:-mt-5 space-y-4">
-          <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-black tracking-tight text-white uppercase leading-[1.08]">
-            INTELLIGENT ERP.
-            <br />
-            <span className="lg:whitespace-nowrap">
-              <span className="bg-gradient-to-r from-[#F3D778] via-[#D4AF37] to-[#B8892B] bg-clip-text text-transparent">
-                MARK2 CLOUD.
-              </span>{' '}
-              EFFORTLESS GROWTH.
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-            Unify, automate, and scale your business with Mark2&apos;s next-gen Enterprise Resource Planning &amp; CRM platform.
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              to="/try-free?plan=TRIAL"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-b from-[#E5C158] to-[#B8892B] text-[#090A0F] text-sm font-extrabold shadow-[0_0_35px_rgba(212,175,55,0.4)] hover:brightness-105 hover:-translate-y-0.5 transition-all group"
-            >
-              <span>Get Started Now</span>
-              <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-
-            <a
-              href="#pricing"
-              onClick={(e) => scrollToSection(e, 'pricing')}
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 transition-all"
-            >
-              Book Live Demo
-            </a>
-          </div>
-
-          <div className="pt-2 text-[11px] text-slate-500">
-            30-Day Free Trial • No credit card required •{' '}
-            <button
-              type="button"
-              onClick={onOpenSignIn}
-              className="text-slate-300 hover:text-[#F59E0B] underline underline-offset-4 cursor-pointer"
-            >
-              Sign in to existing organization
-            </button>
-          </div>
-        </div>
+          Get Started Now
+        </Link>
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ export default function Tilt3DCard({
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
 
   const handleMouseMove = (e) => {
-    if (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches) return;
+    if (typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
