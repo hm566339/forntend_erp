@@ -1,72 +1,32 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
-import HeroFallback from './HeroFallback';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
-const Hero3DCanvas = lazy(() => import('./Hero3DCanvas'));
+const referenceImage = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_tyt3a9tyt3a9tyt3.png-FAXFttBgrlHk6s686GNqPLxBaJ2fkO.webp';
 
-export default function LandingHero({ onOpenSignIn }) {
-  const [use3D, setUse3D] = useState(false);
-  useEffect(() => {
-    const update = () => setUse3D(window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
+export default function LandingHero() {
   return (
-    <section className="relative overflow-hidden bg-[#08090D] pt-4 pb-16 sm:pt-6 sm:pb-24 border-b border-white/10">
-      <div className="landing-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+    <section className="overflow-hidden bg-[#090a10] pb-16 sm:pb-20 text-center">
+      <div
+        className="mx-auto w-full max-w-[1600px] aspect-[3.3/1] bg-no-repeat"
+        style={{ backgroundImage: `url(${referenceImage})`, backgroundSize: '100% auto', backgroundPosition: 'center 25%' }}
+        role="img"
+        aria-label="Illustration of connected sales, inventory, manufacturing, and accounting modules"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Centered 3D Isometric Board + Floating KPI Cards */}
-        {use3D ? (
-          <Suspense fallback={<HeroFallback />}><Hero3DCanvas /></Suspense>
-        ) : <HeroFallback />}
-
-        {/* Centered Headline, Subtitle & Gold Pill CTA (Matching Reference Image) */}
-        <div className="max-w-6xl mx-auto mt-1 space-y-4">
-          <h1 className="text-3xl sm:text-4xl lg:text-[43px] font-black tracking-tight text-white uppercase leading-[1.08] text-balance">
-            INTELLIGENT ERP.
-            <br />
-            <span>
-              <span className="text-[#D4AF37]">CONNECTED BUSINESS.</span>{' '}
-              EFFORTLESS GROWTH.
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-Bring your factory, sales, inventory, and accounting together in one connected cloud platform—built for businesses ready to grow.
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              to="/try-free?plan=TRIAL"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-b from-[#E5C158] to-[#B8892B] text-[#090A0F] text-sm font-extrabold shadow-[0_0_35px_rgba(212,175,55,0.4)] hover:brightness-105 hover:-translate-y-0.5 transition-all group"
-            >
-              <span>Start 30-Day Free Trial</span>
-              <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-
-            <a
-              href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20demo%20request"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 transition-all"
-            >
-              Book Live Demo
-            </a>
-          </div>
-
-          <div className="pt-2 text-[11px] text-slate-500">
-            30-Day Free Trial • No credit card required •{' '}
-            <button
-              type="button"
-              onClick={onOpenSignIn}
-              className="text-slate-300 hover:text-[#F59E0B] underline underline-offset-4 cursor-pointer"
-            >
-              Sign in to existing organization
-            </button>
-          </div>
-        </div>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <h1 className="text-3xl font-bold uppercase leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[43px]">
+          <span className="block">Intelligent ERP.</span>
+          <span className="block lg:whitespace-nowrap"><span className="text-[#d3ae76]">Connected business.</span>{' '}Effortless growth.</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#a8a8ae] sm:text-xl">
+          Unify, automate, and scale your business with Mark2&apos;s next-gen Enterprise Resource Planning platform.
+        </p>
+        <Link
+          to="/try-free?plan=TRIAL"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border border-[#e8ca91] bg-gradient-to-b from-[#f5d994] to-[#b4874e] px-8 py-3 text-base font-bold text-[#121116] shadow-[0_0_30px_rgba(211,174,118,0.22)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d994]"
+        >
+          Get Started Now
+        </Link>
       </div>
     </section>
   );
