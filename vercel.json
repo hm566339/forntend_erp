@@ -5,6 +5,26 @@
       "destination": "/api/proxy?path=:path*"
     },
     {
+      "source": "/erp/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/erp/favicon.svg",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/erp/MARK2_logo.svg",
+      "destination": "/MARK2_logo.svg"
+    },
+    {
+      "source": "/erp/MARK2_transparent_logo.svg",
+      "destination": "/MARK2_transparent_logo.svg"
+    },
+    {
+      "source": "/erp/noise.svg",
+      "destination": "/noise.svg"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
