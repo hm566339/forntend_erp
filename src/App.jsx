@@ -1,13 +1,19 @@
 import React from 'react'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { store, persistor } from './app/store'
 import AppRoutes from './routes/AppRoutes'
 
 
 import ErrorBoundary from './components/common/ErrorBoundary'
 import { ConfirmDialogContainer } from './utils/confirmDialog'
+
+function RouteAnalytics() {
+  const { pathname } = useLocation()
+  return <Analytics route={pathname} path={window.location.pathname} mode={import.meta.env.DEV ? 'development' : 'production'} />
+}
 
 export default function App() {
   const handleRehydration = () => {
@@ -25,6 +31,7 @@ export default function App() {
           <BrowserRouter basename={routerBasename || '/erp'} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <ConfirmDialogContainer />
             <AppRoutes />
+            <RouteAnalytics />
           </BrowserRouter>
         </PersistGate>
       </Provider>
