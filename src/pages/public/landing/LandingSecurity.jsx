@@ -7,7 +7,7 @@ const SECURITY_PILLARS = [
     icon: ShieldCheck,
     title: 'Strict Multi-Tenant Isolation',
     desc: 'Every query and domain event is scoped by companyId and organizationId across PostgreSQL schemas and microservices.',
-    badge: 'Zero Cross-Tenant Leak',
+    badge: 'Tenant Scoped',
   },
   {
     icon: Lock,
@@ -23,15 +23,15 @@ const SECURITY_PILLARS = [
   },
   {
     icon: Server,
-    title: '99.9% Cloud Uptime',
-    desc: 'Spring Cloud microservice architecture with resilient RabbitMQ/outbox event delivery and automated health checks.',
-    badge: 'High Availability',
+    title: 'Cloud-Based Access',
+    desc: 'Access your workspace from the office or factory floor through a connected cloud platform.',
+    badge: 'Cloud Platform',
   },
   {
     icon: Activity,
-    title: 'Immutable Audit Trail',
+    title: 'Audit Trail',
     desc: 'Track user actions, approval decisions, price changes, and workflow executions with full timestamped history.',
-    badge: 'SOC-Ready Logs',
+    badge: 'Audit Logs',
   },
   {
     icon: Layers,
@@ -55,7 +55,7 @@ export default function LandingSecurity() {
           </h2>
           <p className="text-sm sm:text-base text-slate-400 mt-4 leading-relaxed">
             Engineered for Indian mid-range factories and multi-company groups that demand strict data isolation,
-            role-based governance, and zero downtime.
+            role-based governance, and connected operations.
           </p>
         </div>
 

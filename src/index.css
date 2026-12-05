@@ -1287,14 +1287,14 @@ html.theme-transitions *::after {
   --color-text-muted: #7A8A6E !important;
   --color-sidebar-bg: #DCE2CF !important;
 
-  background-color: #E8E9DF !important;
-  color: #2E3D28 !important;
-  color-scheme: light !important;
+  background-color: #090A0F !important;
+  color: #f7f7f8 !important;
+  color-scheme: dark !important;
 }
 
 .dark .landing-page-root,
 .dark .landing-page-root * {
-  color-scheme: light !important;
+  color-scheme: dark !important;
 }
 
 /* Explicit immutable rule locks for landing page descendants */

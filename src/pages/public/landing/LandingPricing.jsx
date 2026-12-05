@@ -86,9 +86,7 @@ export default function LandingPricing() {
               }`}
             >
               <span>Annual Billing</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-[#090A0F]/20 text-current">
-                Save 15%
-              </span>
+
             </button>
           </div>
         </div>
@@ -96,8 +94,8 @@ export default function LandingPricing() {
         {/* 4 3D Elevated Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-24">
           {PRICING_PLANS.map((plan) => {
-            const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
             const isTrial = plan.id === 'trial';
+            const isRecommended = plan.id === 'pro';
             const isEnterprise = plan.id === 'business';
 
             return (
@@ -106,16 +104,16 @@ export default function LandingPricing() {
                 maxTilt={6}
                 glowColor={isTrial ? 'rgba(212, 175, 55, 0.32)' : 'rgba(99, 102, 241, 0.22)'}
                 className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative ${
-                  isTrial
+                  isRecommended
                     ? 'bg-gradient-to-b from-[#1A1812] via-[#13141C] to-[#0E1017] border-2 border-[#D4AF37] shadow-[0_25px_70px_rgba(212,175,55,0.18)] lg:-translate-y-3'
                     : isEnterprise
                     ? 'bg-gradient-to-b from-[#16192B] via-[#11131A] to-[#0B0D14] border border-indigo-400/40 shadow-[0_20px_60px_rgba(99,102,241,0.16)]'
                     : 'bg-[#11131A]/95 border border-white/10 shadow-xl'
                 }`}
               >
-                {isTrial && (
+                {isRecommended && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#090A0F] text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md whitespace-nowrap">
-                    Most Popular • 30 Days Free
+                    Recommended for growing teams
                   </div>
                 )}
 
@@ -140,25 +138,14 @@ export default function LandingPricing() {
                   <div className="mb-6 pb-5 border-b border-white/10">
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                        ₹{price.toLocaleString('en-IN')}
+                        {isTrial ? '₹0' : isEnterprise ? 'Let’s talk' : 'See pricing'}
                       </span>
                       <span className="text-xs font-medium text-slate-400">
-                        {isTrial ? 'for 30 days' : isEnterprise ? '/ yr' : '/ mo'}
+                        {isTrial ? 'for 30 days' : ''}
                       </span>
                     </div>
                     <div className="text-[11px] mt-1 text-[#F59E0B]">
-                      {isTrial ? 'No credit card required' : plan.limits.companies}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 mb-5 text-xs">
-                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
-                      <span className="text-slate-400">Companies:</span>
-                      <span className="font-mono font-bold text-white">{plan.limits.companies}</span>
-                    </div>
-                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
-                      <span className="text-slate-400">Team Users:</span>
-                      <span className="font-mono font-bold text-white">{plan.limits.users}</span>
+                      {isTrial ? 'No credit card required' : 'Final pricing shown at checkout'}
                     </div>
                   </div>
 
@@ -235,6 +222,7 @@ export default function LandingPricing() {
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                    aria-expanded={isOpen}
                     className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-white hover:bg-white/[0.03] cursor-pointer"
                   >
                     <span>{item.question}</span>
@@ -263,12 +251,13 @@ export default function LandingPricing() {
               <div>
                 <h3 className="text-lg font-bold text-white">Enterprise Plan Inquiry</h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Request custom multi-entity onboarding or proceed directly to ₹19,999/yr Enterprise checkout.
+                  Request custom multi-entity onboarding or continue to Enterprise signup.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEnterpriseModalOpen(false)}
+                aria-label="Close enterprise inquiry"
                 className="p-1.5 rounded-lg text-slate-400 hover:bg-white/10"
               >
                 <X size={16} />
@@ -286,7 +275,7 @@ export default function LandingPricing() {
                   to="/try-free?plan=ENTERPRISE&billing=ANNUAL"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#090A0F] text-xs font-extrabold"
                 >
-                  <span>Or Proceed to Direct Checkout (₹19,999/yr)</span>
+                  <span>Or Proceed to Enterprise signup</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -300,6 +289,7 @@ export default function LandingPricing() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     required
+                    aria-label="Full name"
                     placeholder="Full Name *"
                     value={inquiryForm.fullName}
                     onChange={(e) => setInquiryForm({ ...inquiryForm, fullName: e.target.value })}
@@ -308,6 +298,7 @@ export default function LandingPricing() {
                   <input
                     required
                     type="email"
+                    aria-label="Work email"
                     placeholder="Work Email *"
                     value={inquiryForm.email}
                     onChange={(e) => setInquiryForm({ ...inquiryForm, email: e.target.value })}
@@ -317,12 +308,14 @@ export default function LandingPricing() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     required
+                    aria-label="Company or group name"
                     placeholder="Company / Group Name *"
                     value={inquiryForm.companyName}
                     onChange={(e) => setInquiryForm({ ...inquiryForm, companyName: e.target.value })}
                     className="w-full px-3 py-2.5 rounded-xl bg-[#090A0F] border border-white/15 text-white placeholder:text-slate-500"
                   />
                   <input
+                    aria-label="Phone number"
                     placeholder="Phone Number"
                     value={inquiryForm.phone}
                     onChange={(e) => setInquiryForm({ ...inquiryForm, phone: e.target.value })}
@@ -331,6 +324,7 @@ export default function LandingPricing() {
                 </div>
                 <textarea
                   rows={2}
+                  aria-label="Business requirements"
                   placeholder="Expected companies, users, or manufacturing requirements..."
                   value={inquiryForm.notes}
                   onChange={(e) => setInquiryForm({ ...inquiryForm, notes: e.target.value })}
@@ -341,7 +335,7 @@ export default function LandingPricing() {
                     to="/try-free?plan=ENTERPRISE&billing=ANNUAL"
                     className="text-[11px] font-semibold text-[#F59E0B] underline"
                   >
-                    Skip inquiry → Direct Checkout (₹19,999/yr)
+                    Skip inquiry → Enterprise signup
                   </Link>
                   <button
                     type="submit"

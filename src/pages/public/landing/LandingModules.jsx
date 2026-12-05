@@ -42,6 +42,7 @@ export default function LandingModules() {
                   key={mod.id}
                   type="button"
                   onClick={() => setActiveId(mod.id)}
+                  aria-pressed={isSelected}
                   className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                     isSelected
                       ? 'bg-gradient-to-r from-[#D4AF37]/15 via-indigo-500/10 to-[#11131A] border-[#D4AF37]/60 shadow-[0_0_25px_rgba(212,175,55,0.16)]'
@@ -117,7 +118,7 @@ export default function LandingModules() {
 
               <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <span className="text-xs font-mono text-slate-400">
-                  Included in 30-Day Free Trial • Multi-Tenant Isolated
+                  Explore in Mark2 ERP • Plan availability may vary
                 </span>
                 <Link
                   to="/try-free?plan=TRIAL"
@@ -136,10 +137,10 @@ export default function LandingModules() {
           <div>
             <h4 className="text-base font-bold text-white flex items-center justify-center sm:justify-start gap-2">
               <Sparkles size={16} className="text-[#F59E0B]" />
-              <span>All 9 Core Modules Are Included in Your 30-Day Free Trial</span>
+              <span>Explore Mark2 with a 30-day free trial</span>
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              No credit card required, no hidden add-on fees. Provision your dedicated workspace in under 60 seconds.
+              Discover connected tools for your team, from the first lead to the final ledger.
             </p>
           </div>
           <Link

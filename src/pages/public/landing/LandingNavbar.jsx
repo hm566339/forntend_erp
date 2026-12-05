@@ -15,8 +15,8 @@ export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
   }, []);
 
   const navLinks = [
-    { label: 'Platform', target: 'modules' },
-    { label: 'Solutions', target: 'workflows' },
+    { label: 'Modules', target: 'modules' },
+    { label: 'Automation Studio', target: 'workflows' },
     { label: 'Why Mark2', target: 'security' },
     { label: 'Pricing', target: 'pricing' },
   ];
@@ -84,8 +84,7 @@ export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
             </Link>
 
             <a
-              href="#pricing"
-              onClick={(e) => handleLinkClick(e, 'pricing')}
+              href="mailto:harshokallo@gmail.com?subject=Mark2%20ERP%20demo%20request"
               className="text-[#D4AF37] hover:text-[#F59E0B] font-semibold underline underline-offset-4 transition-colors"
             >
               Request Demo
@@ -97,7 +96,8 @@ export default function LandingNavbar({ isAuthenticated, onOpenSignIn }) {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             className="lg:hidden p-2 rounded-xl text-slate-300 hover:bg-white/10"
-            aria-label="Toggle Menu"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
